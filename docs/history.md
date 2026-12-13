@@ -41,7 +41,7 @@ Chats arrive in `value.history`, in chunks:
 ## Limits
 
 - 180 days of one-to-one chats. Group chats are not included.
-- Media files are available only for recent messages (about 14 days). Older media arrives as a placeholder with no file.
+- In the chunks every media message is a placeholder with no file. For media of about the last 14 days Meta then sends separate events with the media id; older files are not available. See the [history event](events/history.md).
 - If the owner did not agree to share history while connecting, a `history` event carries error 2593109.
 - After 24 hours Meta refuses the request. To sync later, disconnect the number and connect it again.
 

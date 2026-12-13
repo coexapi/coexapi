@@ -8,7 +8,7 @@ If the WhatsApp Business app on the main phone is not opened for about 14 days, 
 - `GET /account` shows the number as disconnected and sends answer `409 number_disconnected`.
 - The number, the account and the chats on the phone are not touched.
 
-Linked devices have their own rule: a companion device that stays inactive for about 30 days is unlinked (`COMPANION_INACTIVITY`). That does not disconnect the API.
+Linked devices have their own rule: Meta's reason `COMPANION_INACTIVITY` refers to a companion device that stayed inactive for about 30 days.
 
 ## How to avoid it
 

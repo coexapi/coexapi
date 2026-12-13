@@ -1,3 +1,12 @@
+# Receive WhatsApp webhooks in Node.js
+
+A complete receiver in one file, with no dependencies: it checks the signature, answers at once and reads customer messages, statuses and messages typed on the phone.
+
+## The code
+
+`server.js`, for Node.js 18 or later:
+
+```js
 import { createServer } from "node:http";
 import { createHmac, timingSafeEqual } from "node:crypto";
 

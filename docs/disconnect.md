@@ -12,13 +12,14 @@ To move to another provider, disconnect and then connect with them.
 
 ## Why a number disconnects by itself
 
-`disconnection_info.reason` in the `PARTNER_REMOVED` event says why.
+`disconnection_info.reason` in the `PARTNER_REMOVED` event says why. The full event is in [account_update](events/account-update.md).
 
 | Reason | Cause | Fix |
 | --- | --- | --- |
 | `PRIMARY_INACTIVITY` | The phone app was not opened for about 14 days | Open the app and connect again. See [The 14-day rule](inactivity.md) |
 | `BUSINESS_DOWNGRADE` | The number was registered in regular WhatsApp | Register it in WhatsApp Business again, remove regular WhatsApp for that number, connect again |
-| Started by the user | Someone tapped Disconnect on the phone | Connect again |
+| `ACCOUNT_DISCONNECTED` | The account was disconnected from the API, for example with Disconnect in the app | Connect again |
+| `CHANGE_NUMBER`, `USER_RE_REGISTERED` | The phone number of the account was changed, or the number was registered again | Connect again |
 
 ## Reconnect
 

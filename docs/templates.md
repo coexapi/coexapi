@@ -27,7 +27,7 @@ curl -X POST $COEXAPI_BASE/message_templates \
   }'
 ```
 
-The template starts as `PENDING`. Meta's decision arrives on your webhook as `message_template_status_update` with `event` `APPROVED` or `REJECTED`.
+The template starts as `PENDING`. Meta's decision arrives on your webhook as `message_template_status_update` with `event` `APPROVED` or `REJECTED`. Later changes, such as a pause, arrive the same way: see [all values](events/template-status.md).
 
 ## Send
 
