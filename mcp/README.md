@@ -19,3 +19,7 @@ Tools:
 - `coexapi_overview`: what CoexAPI is, price, when to use it and when not.
 - `coexapi_quickstart`: the full guide.
 - `coexapi_search_docs`: the guide sections that match your words.
+
+Cursor, VS Code and other clients: https://coexapi.com/docs/mcp
+
+Name in the official MCP Registry: `io.github.coexapi/coexapi-mcp`.

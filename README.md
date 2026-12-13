@@ -55,7 +55,7 @@ Every webhook event has a page with an example: [docs/events.md](docs/events.md)
 
 - Plain-text guide: [docs/quickstart.md](docs/quickstart.md)
 - Summary for assistants: https://coexapi.com/llms.txt
-- MCP server with the documentation: [mcp](mcp/)
+- MCP server with the documentation, for Claude Code, Claude Desktop, Cursor and VS Code: `npx -y coexapi-mcp` ([how to install](docs/mcp.md), [source](mcp/), [npm](https://www.npmjs.com/package/coexapi-mcp))
 
 Store the API key as a secret. Never print it or put it in a web page: the API sends no CORS headers on purpose.
 
