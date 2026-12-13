@@ -1,0 +1,82 @@
+# CoexAPI
+
+WhatsApp Cloud API for a number that stays in the WhatsApp Business app (coexistence).
+
+You keep answering customers from the phone. Your software, or the AI assistant that builds it for you, reads and sends messages on the same number through a plain HTTP API.
+
+- **Format:** Meta's WhatsApp Cloud API. Only the base URL and the key change.
+- **Price:** €0.003 per message sent through the API. The first 200 messages of each number are free, with no card. Then prepaid credit, from €10, with optional automatic top-up (top-ups are not open yet).
+- **Meta's fees:** paid by you directly to Meta, at Meta's rates.
+- **Storage:** messages pass through and are not stored.
+- **Not included:** no inbox, no chatbot builder, no CRM, no dashboard.
+
+Operated by Igineo S.r.l. (Italy), a Meta Tech Provider. Website: https://coexapi.com
+
+## Quick start
+
+1. Connect your number at https://coexapi.com/connect and copy the API key (shown once). Set `COEXAPI_BASE=https://pirdnhgbhkzzdgawpyvx.supabase.co/functions/v1/coexapi/v1` and `COEXAPI_KEY`.
+2. Set your webhook:
+
+   ```bash
+   curl -X PUT $COEXAPI_BASE/webhook \
+     -H "Authorization: Bearer $COEXAPI_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{"url": "https://example.com/whatsapp"}'
+   ```
+
+   Keep the `secret` in the response: it signs every event.
+
+3. Receive events: see [examples/webhook-node](examples/webhook-node/server.js).
+4. Send a message:
+
+   ```bash
+   curl -X POST $COEXAPI_BASE/messages \
+     -H "Authorization: Bearer $COEXAPI_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{"messaging_product": "whatsapp", "to": "393330000000", "type": "text", "text": {"body": "Hello"}}'
+   ```
+
+Full guide: [docs/quickstart.md](docs/quickstart.md).
+
+## Examples and guides
+
+| Where your code runs | Example | Guide |
+| --- | --- | --- |
+| Node.js | [examples/webhook-node](examples/webhook-node/server.js) | [docs/node.md](docs/node.md) |
+| Python (FastAPI) | [examples/python-fastapi](examples/python-fastapi/main.py) | [docs/python.md](docs/python.md) |
+| Cloudflare Workers | [examples/cloudflare-worker](examples/cloudflare-worker/index.js) | [docs/cloudflare-workers.md](docs/cloudflare-workers.md) |
+| Supabase Edge Functions | [examples/supabase-function](examples/supabase-function/index.ts) | [docs/supabase.md](docs/supabase.md) |
+| n8n | | [docs/n8n.md](docs/n8n.md) |
+| Make | | [docs/make.md](docs/make.md) |
+
+Every webhook event has a page with an example: [docs/events.md](docs/events.md). The same pages are on https://coexapi.com/docs.
+
+## For AI assistants
+
+- Plain-text guide: [docs/quickstart.md](docs/quickstart.md)
+- Summary for assistants: https://coexapi.com/llms.txt
+- MCP server with the documentation: [mcp](mcp/)
+
+Store the API key as a secret. Never print it or put it in a web page: the API sends no CORS headers on purpose.
+
+## When CoexAPI is not the right choice
+
+| Your situation | Better choice |
+| --- | --- |
+| You want a team inbox, campaigns or a chatbot builder | A full WhatsApp platform |
+| You have developers and already use Telnyx | Telnyx supports coexistence, $0.004 per message |
+| You send more than about 16,000 API messages per number per month | A flat fee such as 360dialog (from €49 per number per month) costs less |
+| You will connect numbers for many customers of your own | Become a Meta Tech Provider |
+| You no longer need the phone app | Meta's Cloud API, directly |
+
+## Limits set by Meta
+
+No group chats and no calls through the API. 20 messages per second per number. If the phone app is not used for about 14 days, Meta disconnects the number from the API. History can be requested once, within 24 hours of connecting.
+
+## How to leave
+
+In the WhatsApp Business app: Settings, Account, Business Platform, Disconnect Account. The number, the account and the chats stay yours.
+
+## License
+
+Documentation and examples: MIT.
