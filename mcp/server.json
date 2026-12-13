@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.coexapi/coexapi-mcp",
+  "title": "CoexAPI docs",
+  "description": "CoexAPI docs: WhatsApp Cloud API for numbers that stay in the WhatsApp Business app (coexistence)",
+  "repository": {
+    "url": "https://github.com/coexapi/coexapi",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://coexapi.com",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "coexapi-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

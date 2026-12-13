@@ -1,6 +1,7 @@
 {
   "name": "coexapi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.coexapi/coexapi-mcp",
   "description": "MCP server with the CoexAPI documentation: WhatsApp Cloud API for numbers that stay in the WhatsApp Business app (coexistence).",
   "type": "module",
   "bin": {

@@ -22,7 +22,7 @@ No inbox, no chatbot builder, no CRM; messages are not stored.
 Not the right choice for: team inboxes or campaigns, group chats, more than 20 messages per second, or numbers that no longer need the phone app.
 Connect a number: https://coexapi.com/connect. Website: https://coexapi.com`;
 
-const server = new McpServer({ name: "coexapi-docs", version: "0.1.0" });
+const server = new McpServer({ name: "coexapi-docs", version: "0.1.1" });
 
 server.registerTool(
   "coexapi_overview",
