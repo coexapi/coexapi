@@ -12,7 +12,7 @@ curl -L $COEXAPI_BASE/media/MEDIA_ID/download \
   -H "Authorization: Bearer $COEXAPI_KEY" -o file.jpg
 ```
 
-Meta keeps media for a limited time. Download it when the event arrives.
+Meta keeps media for a limited time. Download it when the event arrives: later the call answers `404 media_unavailable`.
 
 ## Send by link
 

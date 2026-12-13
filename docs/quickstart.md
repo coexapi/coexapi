@@ -63,7 +63,7 @@ Each event for your number arrives at your URL as a POST. The body is Meta's web
 | `smb_message_echoes` | Messages sent from the WhatsApp Business app on the phone, in `value.message_echoes` |
 | `history` | Past chats, after you request them (step 5), in `value.history` |
 | `smb_app_state_sync` | Contacts from the phone app, in `value.state_sync` |
-| `message_template_status_update` | A template was approved or rejected |
+| `message_template_status_update` | A template was approved, rejected, paused or disabled, or its status changed in another way |
 | `account_update` | Account changes. `"event": "PARTNER_REMOVED"` means the number was disconnected |
 
 Rules:
