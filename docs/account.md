@@ -6,7 +6,7 @@
 curl $COEXAPI_BASE/account -H "Authorization: Bearer $COEXAPI_KEY"
 ```
 
-Returns four blocks: `number` (connection status), `webhook` (address, result of the last delivery, `failures_since_last_success`), `credit` (free messages left, prepaid balance, `daily_limit`) and `usage` (messages sent this month and today). Days are counted in UTC.
+Returns four blocks: `number` (connection status), `webhook` (address, result of the last delivery, `failures_since_last_success`), `credit` (free messages left, prepaid balance, `daily_limit`, `monthly_cap`) and `usage` (messages sent this month and today). Days are counted in UTC.
 
 ## GET /number
 

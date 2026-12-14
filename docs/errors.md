@@ -11,7 +11,7 @@ There are two kinds of error. Tell them apart by `error.type`.
 | HTTP | code | What to do |
 | --- | --- | --- |
 | 401 | `missing_key`, `invalid_key` | Send the key as `Authorization: Bearer cx_live_...`. A key stops working when the number is connected again or the key is rotated |
-| 402 | `insufficient_credit` | The free messages are used up and the credit is zero. Top up: see [Price and credit](billing.md) |
+| 402 | `insufficient_credit` | The free messages are used up and the credit is zero. Top up: see [Price and credit](billing.md). Not returned once the number has reached its monthly cap. |
 | 403 | `account_suspended`, `number_paused` | Sending is paused, by us or because Meta flagged the number's quality. Write to info@igineo.com to resume |
 | 409 | `number_disconnected` | The number was disconnected in the app or by Meta. [Connect it again](connect.md) |
 | 409 | `number_not_ready`, `webhook_not_set` | Finish connecting; set the webhook before testing it |

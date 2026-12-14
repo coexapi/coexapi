@@ -5,7 +5,7 @@ WhatsApp Cloud API for a number that stays in the WhatsApp Business app (coexist
 You keep answering customers from the phone. Your software, or the AI assistant that builds it for you, reads and sends messages on the same number through a plain HTTP API.
 
 - **Format:** Meta's WhatsApp Cloud API. Only the base URL and the key change.
-- **Price:** €0.003 per message sent through the API. The first 200 messages of each number are free, with no card. Then prepaid credit, from €10, with optional automatic top-up (top-ups are not open yet).
+- **Price:** €0.003 per message sent through the API, never more than €39 a month per number. The first 200 messages of each number are free, with no card. Then prepaid credit, from €10, with optional automatic top-up (top-ups are not open yet).
 - **Meta's fees:** paid by you directly to Meta, at Meta's rates.
 - **Storage:** messages pass through and are not stored.
 - **Not included:** no inbox, no chatbot builder, no CRM, no dashboard.
@@ -65,7 +65,7 @@ Store the API key as a secret. Never print it or put it in a web page: the API s
 | --- | --- |
 | You want a team inbox, campaigns or a chatbot builder | A full WhatsApp platform |
 | You have developers and already use Telnyx | Telnyx supports coexistence, $0.004 per message |
-| You send more than about 16,000 API messages per number per month | A flat fee such as 360dialog (from €49 per number per month) costs less |
+| You send more than about 3,700 API messages a month on one number | A lower flat fee such as Dualhook ($12 a month for one number) costs less; CoexAPI stops at €39 a month per number |
 | You will connect numbers for many customers of your own | Become a Meta Tech Provider |
 | You no longer need the phone app | Meta's Cloud API, directly |
 

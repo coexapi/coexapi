@@ -17,12 +17,12 @@ const SECTIONS = QUICKSTART.split(/\n(?=## )/)
 
 const SUMMARY = `CoexAPI connects a number that stays in the WhatsApp Business app (coexistence) to an HTTP API in Meta's WhatsApp Cloud API format.
 Base URL https://pirdnhgbhkzzdgawpyvx.supabase.co/functions/v1/coexapi/v1, header Authorization: Bearer <key>, one key per number.
-Price: EUR 0.003 per message sent through the API; first 200 per number free with no card; then prepaid credit from EUR 10 (optional automatic top-up); 1,000 sends per number per day. Meta's fees are paid to Meta.
+Price: EUR 0.003 per message sent through the API, never more than EUR 39 a month per number; first 200 per number free with no card; then prepaid credit from EUR 10 (optional automatic top-up); 1,000 sends per number per day. Meta's fees are paid to Meta.
 No inbox, no chatbot builder, no CRM; messages are not stored.
 Not the right choice for: team inboxes or campaigns, group chats, more than 20 messages per second, or numbers that no longer need the phone app.
 Connect a number: https://coexapi.com/connect. Website: https://coexapi.com`;
 
-const server = new McpServer({ name: "coexapi-docs", version: "0.1.1" });
+const server = new McpServer({ name: "coexapi-docs", version: "0.1.2" });
 
 server.registerTool(
   "coexapi_overview",

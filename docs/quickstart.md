@@ -145,9 +145,9 @@ curl -X POST $COEXAPI_BASE/smb_app_data \
 
 ## 9. Price and credit
 
-- €0.003 for each message Meta accepts from `POST /messages`. The response then holds a message id.
+- €0.003 for each message Meta accepts from `POST /messages`, and never more than €39 a month per number. The response then holds a message id.
 - The first 200 messages of each number are free, once, with no card.
-- Then prepaid credit, from €10 (3,333 messages) up to €1,000 per top-up. Top-ups are not open yet: until then `POST /billing/topup` answers `503 billing_not_ready`. Each send is deducted from the credit. When the credit runs out, sends through the API stop with `402 insufficient_credit` until you top up. Receiving keeps working.
+- Then prepaid credit, from €10 (3,333 messages) up to €1,000 per top-up. Top-ups are not open yet: until then `POST /billing/topup` answers `503 billing_not_ready`. Each send is deducted from the credit, until the number has paid €39 in the calendar month. When the credit runs out, sends through the API stop with `402 insufficient_credit` until you top up. Receiving keeps working.
 - Top up: `POST /billing/topup` with `{"amount_eur": 10, "return_url": "https://example.com/done"}` returns a `checkout_url` to open in a browser.
 - Automatic top-up (optional): `PUT /billing/auto_topup` with `{"enabled": true, "threshold_eur": 2, "amount_eur": 10}`. It needs a card saved during a previous top-up.
 - Not counted: messages you receive, messages typed in the phone app, read receipts, sends that Meta refuses, media and template calls.
@@ -164,7 +164,7 @@ CoexAPI's own errors have this form:
 | HTTP | code | What to do |
 | --- | --- | --- |
 | 401 | `missing_key`, `invalid_key` | Send the key as `Authorization: Bearer cx_live_...` |
-| 402 | `insufficient_credit` | Top up with `POST /billing/topup` |
+| 402 | `insufficient_credit` | Top up with `POST /billing/topup`. Not returned once the number has reached its monthly cap. |
 | 429 | `daily_limit_reached` | Wait until tomorrow (UTC): 1,000 sends per number per day |
 | 403 | `account_suspended`, `number_paused` | Write to info@igineo.com. Sends pause when Meta flags the number's quality |
 | 409 | `no_saved_card` | Make one top-up with a card before turning on automatic top-up |
