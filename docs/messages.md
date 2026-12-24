@@ -43,6 +43,10 @@ Same endpoint. It is not counted as a sent message.
 
 Messages sent through the API appear in the WhatsApp Business app in the same chat, like messages typed there.
 
+## Keep calls in the EU
+
+A call runs in the Supabase region nearest to the caller. Add the header `x-region: eu-central-1` to each request to keep your calls in Frankfurt.
+
 ## Rules
 
 - Free-form messages only within 24 hours of the customer's last message. See [The 24-hour window](window.md).

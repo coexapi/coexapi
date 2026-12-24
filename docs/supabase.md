@@ -111,6 +111,6 @@ They do not come back as events: save them when you send. `POST /messages` retur
 
 - `EdgeRuntime.waitUntil` lets the function answer 200 at once and finish the insert afterwards. CoexAPI waits 4 seconds.
 - To import past chats into the same table, see [History and contacts](history.md).
-- CoexAPI stores no messages: this table is the only copy outside the phone.
+- CoexAPI keeps no archive of messages: this table is the only lasting copy outside the phone.
 
 Related: [Webhooks](webhooks.md), [events reference](events.md).

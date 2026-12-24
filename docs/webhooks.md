@@ -15,8 +15,8 @@ The response holds `url`, `secret` and `signature_header`. Keep `secret`.
 
 | Call | What it does |
 | --- | --- |
-| `PUT /webhook` | Sets the address. With `"rotate_secret": true` it also issues a new secret |
-| `GET /webhook` | Returns the address, the secret and the result of the last delivery |
+| `PUT /webhook` | Sets the address. With `"rotate_secret": true` it also issues a new secret. With `"retries": false` events your server misses are not kept (see below) |
+| `GET /webhook` | Returns the address, the secret, the result of the last delivery and how many events are waiting |
 | `DELETE /webhook` | Stops forwarding |
 | `POST /webhook/test` | Sends a sample event and returns what your server answered |
 
@@ -49,12 +49,28 @@ def valid(raw_body: bytes, header: str, secret: str) -> bool:
 ## Delivery rules
 
 - Answer with a 2xx status within 4 seconds. Do slow work after answering.
-- Events are not stored. If your server answers 5xx at once, or the connection drops, CoexAPI tries once more immediately. After a timeout it does not try again. This is the price of keeping no messages.
-- After at least 500 failed deliveries in a row over more than 72 hours, forwarding stops. Set the webhook again, or pass a test, to resume.
-- The same event can arrive twice: de-duplicate on the message `id`.
+- If your server answers with an error, does not answer in time or cannot be reached, the event is not lost: it waits, encrypted, and CoexAPI sends it again for up to 3 days. See [If your server is down](#if-your-server-is-down).
+- The same event can arrive twice: de-duplicate on the message `id`. Every attempt of the same event carries the same `X-CoexAPI-Delivery` header.
 - Order is not guaranteed: sort by `timestamp`.
-- `GET /account` shows the result of the last delivery and the failures since the last success.
+- `GET /account` shows the result of the last delivery, the failures since the last success and the events that are waiting (`waiting_events`, `oldest_waiting_at`, `next_attempt_at`).
 - Test events carry the header `X-CoexAPI-Test: 1` and a message id that starts with `wamid.COEXAPI_TEST_`. Do not reply to them. `POST /webhook/test` waits up to 8 seconds for your answer.
+
+## If your server is down
+
+1. If your server answers 5xx at once or the connection drops, CoexAPI tries once more immediately.
+2. If that fails, or after a timeout or any answer that is not 2xx, the event waits. We try again after 1, 2, 5, 10 and 20 minutes, then every 30 minutes, for up to 3 days.
+3. When your server is back, the waiting events arrive within half an hour, oldest first, usually much sooner: a new event that gets through, a successful `POST /webhook/test` or setting the address again starts them at once, within a minute. New events do not queue behind them, so sort by `timestamp`.
+4. After 3 days an event that could not be delivered is deleted. `lost_events` in `GET /webhook` counts them.
+
+An event that waited can be hours or days old. If your software replies by itself, check `timestamp` first: an old question is better left to a person.
+
+While an event waits it is encrypted in our database in Frankfurt. Its content is deleted as soon as your server accepts it. It is also deleted at once if you remove the webhook, disconnect the number in your account or turn retries off.
+
+We email you when your server has not received events for 15 minutes. If your software company manages the number, the email goes to them.
+
+You prefer that nothing is ever kept? Send `"retries": false` with `PUT /webhook`. Then an event your server misses is gone. `"retries": true` turns them on again.
+
+At most 20,000 events or 100 MB wait for each number. After at least 500 failed deliveries in a row over more than 72 hours, forwarding stops: set the webhook again, or pass a test, to resume.
 
 ## What arrives
 

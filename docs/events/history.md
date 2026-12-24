@@ -53,7 +53,7 @@ If the owner did not agree to share chats while connecting, one `history` event 
 
 - History can be thousands of messages. Answer 200 at once and process in the background.
 - Store by message `id`, so a chunk that arrives twice creates no duplicates.
-- CoexAPI forwards history and stores none of it. An event your server misses is not sent again.
+- CoexAPI forwards history and keeps no archive. A chunk your server misses is sent again for up to 3 days.
 - Group chats are not included.
 
 Related: [all events](../events.md), [smb_app_state_sync](smb-app-state-sync.md).

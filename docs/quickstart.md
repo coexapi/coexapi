@@ -6,11 +6,15 @@ CoexAPI gives one WhatsApp Business app number a plain HTTP API. Requests and we
 - Key: send `Authorization: Bearer <your CoexAPI key>` on every request. Keys start with `cx_live_`. One key belongs to one number.
 - Paths carry no phone number ID and no WhatsApp Business Account ID: the key selects the number.
 
+Are you an AI assistant guiding a person? Follow https://coexapi.com/agent.md.
+
 For the endpoints on this page, code written for Meta's Cloud API works after these three changes.
+
+No number yet? [Test without a number](https://coexapi.com/docs/sandbox), with a test key.
 
 ## 1. Connect your number
 
-Open https://coexapi.com/connect, log in with Facebook, choose to connect a WhatsApp Business app number and confirm in the app on the phone. When the page shows Connected, copy the API key and store it as a secret. The key is shown once. If you lose it, connect the number again: you get a new key and the old one stops working.
+Open https://coexapi.com/connect, log in with Facebook, choose to connect a WhatsApp Business app number and confirm in the app on the phone. When the page shows Connected, copy the API key and store it as a secret. The key is shown once. If you lose it, create a new key in your account (https://coexapi.com/account), or connect the number again: you get a new key and the old one stops working.
 
 You need the WhatsApp Business app (regular WhatsApp does not work), a Facebook account that manages your business, and a payment card on Meta for Meta's own message fees.
 
@@ -70,9 +74,9 @@ Rules:
 
 - Verify the signature. The header `X-Hub-Signature-256` holds `sha256=` followed by the HMAC-SHA256 of the raw request body, keyed with your webhook secret. This is Meta's scheme, with the CoexAPI secret in place of Meta's app secret.
 - Answer 200 within 4 seconds. Do slow work (an AI model, a database) after you answer.
-- Events are not stored. If your server answers 5xx at once or the connection drops, CoexAPI tries once more immediately; after a timeout the event is not sent again. `GET /account` shows the result of the last delivery and the failures since the last success.
+- If your server misses an event, CoexAPI keeps it encrypted and sends it again for up to 3 days: see [Webhooks](webhooks.md#if-your-server-is-down). `GET /account` shows the result of the last delivery and the events that are waiting.
 - The same event can arrive twice: use the message id to ignore repeats. Do not rely on the order of arrival: use `timestamp`.
-- After 500 failed deliveries in a row over more than 72 hours, forwarding stops. Set the webhook again, or pass a test, to resume.
+- After at least 500 failed deliveries in a row over more than 72 hours, forwarding stops. Set the webhook again, or pass a test, to resume.
 - Test events carry the header `X-CoexAPI-Test: 1` and a message id that starts with `wamid.COEXAPI_TEST_`. Do not reply to them.
 
 A complete receiver in Node.js, with no dependencies: [examples/webhook-node/server.js](../examples/webhook-node/server.js).
@@ -147,9 +151,9 @@ curl -X POST $COEXAPI_BASE/smb_app_data \
 
 - €0.003 for each message Meta accepts from `POST /messages`, and never more than €39 a month per number. The response then holds a message id.
 - The first 200 messages of each number are free, once, with no card.
-- Then prepaid credit, from €10 (3,333 messages) up to €1,000 per top-up. Top-ups are not open yet: until then `POST /billing/topup` answers `503 billing_not_ready`. Each send is deducted from the credit, until the number has paid €39 in the calendar month. When the credit runs out, sends through the API stop with `402 insufficient_credit` until you top up. Receiving keeps working.
+- Then prepaid credit, from €10 (3,333 messages) up to €1,000 per top-up. Before the first one, enter your billing details in your account (https://coexapi.com/account), or the call answers `409 billing_details_missing`. Each send is deducted from the credit, until the number has paid €39 in the calendar month. When the credit runs out, sends through the API stop with `402 insufficient_credit` until you top up. Receiving keeps working.
 - Top up: `POST /billing/topup` with `{"amount_eur": 10, "return_url": "https://example.com/done"}` returns a `checkout_url` to open in a browser.
-- Automatic top-up (optional): `PUT /billing/auto_topup` with `{"enabled": true, "threshold_eur": 2, "amount_eur": 10}`. It needs a card saved during a previous top-up.
+- Automatic top-up (optional): `PUT /billing/auto_topup` with `{"enabled": true, "threshold_eur": 2, "amount_eur": 10}`. It needs a saved card: save it in your account, or send `"save_card": true` with a top-up.
 - Not counted: messages you receive, messages typed in the phone app, read receipts, sends that Meta refuses, media and template calls.
 - Meta's own fees are billed to your business by Meta.
 
@@ -167,8 +171,9 @@ CoexAPI's own errors have this form:
 | 402 | `insufficient_credit` | Top up with `POST /billing/topup`. Not returned once the number has reached its monthly cap. |
 | 429 | `daily_limit_reached` | Wait until tomorrow (UTC): 1,000 sends per number per day |
 | 403 | `account_suspended`, `number_paused` | Write to info@igineo.com. Sends pause when Meta flags the number's quality |
-| 409 | `no_saved_card` | Make one top-up with a card before turning on automatic top-up |
-| 503 | `billing_not_ready` | Top-ups are not available yet: try again later |
+| 409 | `no_saved_card` | Save a card in your account, or make a top-up with `"save_card": true`, before turning on automatic top-up |
+| 409 | `billing_details_missing` | Enter your billing details in your account first |
+| 503 | `billing_not_ready` | Card payments are switched off for the moment. Try again later or write to info@igineo.com |
 | 409 | `number_disconnected` | The number was disconnected in the app: connect it again |
 | 409 | `number_not_ready`, `webhook_not_set` | Finish connecting; set the webhook before you test it |
 | 400 | `invalid_json`, `invalid_amount`, `invalid_webhook_url`, `webhook_verification_failed`, `invalid_media_id` | Fix the request: the message says what is wrong |
@@ -183,7 +188,7 @@ Errors from Meta pass through unchanged, with Meta's status and body. Tell them 
 - 20 messages per second per number, no group chats and no calls through the API: these are Meta's limits for numbers that also use the phone app.
 - If the phone app stays unused for about 14 days, Meta disconnects the number from the API.
 - 1,000 sends through the API per number per day by default. Sends pause if Meta flags the number's quality; write to info@igineo.com to resume.
-- Webhook answers: 4 seconds. One immediate retry on a fast 5xx or a dropped connection, none after a timeout.
+- Webhook answers: 4 seconds. Events your server misses are sent again for up to 3 days.
 - Uploads through CoexAPI: 20 MB. JSON bodies: 512 KB.
 
 ## 12. Disconnect

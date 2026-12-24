@@ -1,6 +1,6 @@
 # Chat history and contacts
 
-Once, within 24 hours of connecting, you can ask Meta to send the phone app's contacts and past chats to your webhook. CoexAPI forwards them unchanged and stores nothing.
+Once, within 24 hours of connecting, you can ask Meta to send the phone app's contacts and past chats to your webhook. CoexAPI forwards them unchanged and keeps no archive.
 
 ## Request them
 

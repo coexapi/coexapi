@@ -6,7 +6,7 @@ In the WhatsApp Business app: Settings, Account, Business Platform, Disconnect A
 
 - Your webhook receives `account_update` with `"event": "PARTNER_REMOVED"`.
 - `GET /account` shows the number as disconnected, and sends answer `409 number_disconnected`.
-- The number, the WhatsApp account and the chats stay yours. There is nothing to export: CoexAPI keeps no messages.
+- The number, the WhatsApp account and the chats stay yours. There is nothing to export: CoexAPI keeps no archive of your messages.
 
 To move to another provider, disconnect and then connect with them.
 

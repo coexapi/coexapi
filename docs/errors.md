@@ -15,13 +15,15 @@ There are two kinds of error. Tell them apart by `error.type`.
 | 403 | `account_suspended`, `number_paused` | Sending is paused, by us or because Meta flagged the number's quality. Write to info@igineo.com to resume |
 | 409 | `number_disconnected` | The number was disconnected in the app or by Meta. [Connect it again](connect.md) |
 | 409 | `number_not_ready`, `webhook_not_set` | Finish connecting; set the webhook before testing it |
-| 409 | `no_saved_card` | Make one top-up with a card before turning on automatic top-up |
+| 409 | `no_saved_card` | Save a card before turning on automatic top-up: with `save_card` during a top-up, or in your account |
+| 409 | `billing_details_missing` | Enter your billing details in your account (https://coexapi.com/account) before the first top-up. See [Price and credit](billing.md) |
+| 409 | `paid_by_other` | The credit of this number is paid by the software company that manages it: top-ups and automatic top-up are theirs to make |
 | 429 | `daily_limit_reached` | 1,000 sends per number per day reached. It resets at midnight UTC |
 | 400 | `invalid_json`, `invalid_amount`, `invalid_auto_topup`, `invalid_webhook_url`, `webhook_verification_failed`, `invalid_media_id` | Fix the request: `message` says what is wrong |
 | 404, 405 | `not_found`, `method_not_allowed` | Check path and method |
 | 404, 502 | `media_unavailable` | Meta no longer has the file, or did not hand it over. Media can be downloaded only for a limited time: fetch it when the event arrives. See [Media](media.md) |
 | 411, 413, 415 | `length_required`, `media_too_large`, `body_too_large`, `multipart_required` | Uploads are multipart, with a Content-Length, 20 MB at most |
-| 503 | `billing_not_ready` | Card top-ups and automatic top-up are not open yet |
+| 503 | `billing_not_ready` | Card payments are switched off for the moment. Try again later or write to info@igineo.com |
 | 500, 502 | `internal_error`, `meta_unreachable`, `stripe_customer_failed`, `stripe_checkout_failed` | Try again in a few seconds |
 
 ## Meta errors

@@ -6,7 +6,7 @@ Meta's own page calls it "onboarding WhatsApp Business app users": https://devel
 
 ## Who can turn it on
 
-Only a Meta Solution Partner or Tech Provider can connect a WhatsApp Business app number to the API, through Meta's Embedded Signup window. A business cannot do it alone from WhatsApp Manager. CoexAPI is operated by a Tech Provider and exists for this step: see [Connect a number](connect.md).
+Only a Meta Solution Partner or Tech Provider can connect a WhatsApp Business app number to the API, on Meta's Embedded Signup page. A business cannot do it alone from WhatsApp Manager. CoexAPI is operated by a Tech Provider and exists for this step: see [Connect a number](connect.md).
 
 ## What you need
 

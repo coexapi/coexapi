@@ -24,7 +24,7 @@ CoexAPI is operated by Igineo S.r.l., Angera (VA), Italy, VAT number IT037764701
 
 | | |
 | --- | --- |
-| Connect your number with your consent, through Meta's own window | Yes |
+| Connect your number with your consent, on Meta's own page | Yes |
 | Send and receive on your number through the API, on your instructions | Yes |
 | Own your number or your WhatsApp Business Account | No: they stay yours |
 | Pay or mark up Meta's message fees | No: Meta bills you directly |

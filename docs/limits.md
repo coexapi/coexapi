@@ -17,7 +17,7 @@
 | Limit | Value |
 | --- | --- |
 | Sends through the API | 1,000 per number per day by default (`429 daily_limit_reached`), reset at midnight UTC. Read receipts are not counted. Write to info@igineo.com to raise it |
-| Webhook answer | 4 seconds. One immediate retry if your server answers 5xx at once or the connection drops; none after a timeout |
+| Webhook answer | 4 seconds. Events your server misses are sent again for up to 3 days (20,000 events or 100 MB per number) |
 | Uploads | 20 MB |
 | JSON bodies | 512 KB |
 | Keys | One key per number |
