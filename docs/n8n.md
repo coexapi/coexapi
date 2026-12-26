@@ -1,6 +1,22 @@
 # WhatsApp in n8n with CoexAPI
 
-Receive the messages of a WhatsApp Business app number in an n8n workflow and reply from it, with two core nodes: Webhook and HTTP Request. No community node is needed.
+Receive the messages of a WhatsApp Business app number in an n8n workflow and reply from it, in one of two ways:
+
+- **With the CoexAPI nodes**, the short way: one credential, no code.
+- **With two core nodes**, Webhook and HTTP Request, where you cannot install community nodes.
+
+## With the CoexAPI nodes
+
+1. In n8n open **Settings**, **Community nodes**, **Install**, and enter `@coexapi/n8n-nodes-coexapi`.
+2. Create a **CoexAPI API** credential with your key. A `cx_test_` key simulates everything, a `cx_live_` key works on your number.
+3. Start the workflow with **CoexAPI Trigger**. It registers its address and checks the signature of every event. It can also start when someone on your team answers from the phone, so the bot can step aside.
+4. Reply with the **CoexAPI** node: texts, templates, files and buttons.
+
+A number sends its events to one address. If yours already sends them elsewhere, the trigger stops and tells you, unless you turn on **Replace Existing Address**.
+
+The [repository](https://github.com/coexapi/n8n-nodes-coexapi) has every option and an example workflow.
+
+The rest of this page is the way with core nodes.
 
 ## 1. Receive: the Webhook node
 

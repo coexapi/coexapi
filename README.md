@@ -48,7 +48,7 @@ Full guide: [docs/quickstart.md](docs/quickstart.md).
 | Python (FastAPI) | [examples/python-fastapi](examples/python-fastapi/main.py) | [docs/python.md](docs/python.md) |
 | Cloudflare Workers | [examples/cloudflare-worker](examples/cloudflare-worker/index.js) | [docs/cloudflare-workers.md](docs/cloudflare-workers.md) |
 | Supabase Edge Functions | [examples/supabase-function](examples/supabase-function/index.ts) | [docs/supabase.md](docs/supabase.md) |
-| n8n | | [docs/n8n.md](docs/n8n.md) |
+| n8n | [n8n-nodes-coexapi](https://github.com/coexapi/n8n-nodes-coexapi) | [docs/n8n.md](docs/n8n.md) |
 | Make | | [docs/make.md](docs/make.md) |
 
 Every webhook event has a page with an example: [docs/events.md](docs/events.md). The same pages are on https://coexapi.com/docs.
